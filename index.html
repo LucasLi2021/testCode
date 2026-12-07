@@ -5,42 +5,224 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #add63c;
+        }
+
+        #box {
+            width: 90vw;
+            height: 70vh;
+            border: 2px solid red;
+            margin: 15% auto;
+            border-radius: 10px;
+        }
+
+        #del {
+            width: 90vw;
+            height: 8vh;
+            border: 2px solid rgb(7, 206, 246);
+            margin: 12% auto;
+            border-radius: 10px;
+            padding: 2px;
+            display: flex;
+            align-items: center;
+        }
+
+        li {
+            width: 50px;
+            height: 50px;
+            border-radius: 15%;
+            list-style: none;
+            margin: 2px;
+            display: inline-block;
+            text-align: center;
+            line-height: 50px;
+            font-size: 2em;
+            font-weight: 600;
+        }
+
+        .lis1 {
+            background: red;
+        }
+
+        .lis2 {
+            background: rgb(240, 112, 21);
+        }
+
+        .lis3 {
+            background: blue;
+        }
+
+        .lis4 {
+            background: rgb(32, 209, 23);
+        }
+
+        .lis5 {
+            background: rgb(240, 17, 248);
+        }
+
+        .lis6 {
+            background: rgb(14, 169, 230);
+        }
+
+        .lis7 {
+            background: rgb(255, 255, 255);
+        }
+
+        .lis8 {
+            background: rgb(0, 0, 0);
+        }
+
+        .lis9 {
+            background: rgb(198, 230, 14);
+        }
+
+        #ts {
+            border: 1px solid green;
+            width: 250px;
+            height: 150px;
+            position: absolute;
+            top: 25%;
+            left: 20%;
+            background: #000;
+            color: white;
+            display: none;
+        }
+
+        .sx {
+            border: 3px solid rgb(81, 67, 67);
+            width: 100px;
+            text-align: center;
+            height: 30px;
+            line-height: 25px;
+            border-radius: 10px;
+            margin: 0 auto;
+        }
+
+        .sw {
+            width: auto;
+            height: 100px;
+            text-align: center;
+            line-height: 100px;
+        }
+    </style>
 </head>
 
 <body>
-    <button>按钮</button>
+    <div id="box">
+        <li class="lis1">1</li>
+        <li class="lis1">1</li>
+        <li class="lis1">1</li>
+        <li class="lis2">2</li>
+        <li class="lis2">2</li>
+        <li class="lis2">2</li>
+        <li class="lis3">3</li>
+        <li class="lis3">3</li>
+        <li class="lis3">3</li>
+        <li class="lis4">4</li>
+        <li class="lis4">4</li>
+        <li class="lis4">4</li>
+        <li class="lis5">5</li>
+        <li class="lis5">5</li>
+        <li class="lis5">5</li>
+        <li class="lis6">6</li>
+        <li class="lis6">6</li>
+        <li class="lis6">6</li>
+        <li class="lis4">7</li>
+        <li class="lis4">7</li>
+        <li class="lis4">7</li>
+        <li class="lis5">8</li>
+        <li class="lis5">8</li>
+        <li class="lis5">8</li>
+        <li class="lis6">9</li>
+        <li class="lis6">9</li>
+        <li class="lis6">9</li>
+    </div>
+    <div id="ts">
+        <p class="sw">已死亡</p>
+        <div class="sx">重新开始</div>
+    </div>
+    <div id="del"></div>
     <script>
-        // 正确获取按钮
-        const btn = document.querySelector('button');
-        btn.onclick = function () {
-            navigator.geolocation.getCurrentPosition(
-                (position) => {
-                    const a = `定位时间：${position.timestamp}<br>`;
-                    const b = `经纬度：${position.coords.latitude} ${position.coords.longitude}<br>`;
-                    const c = `精度：${position.coords.accuracy} 米<br>`;
-                    const d = `海拔高度：${position.coords.altitude} 米<br>`;
-                    const e = `海拔精度：${position.coords.altitudeAccuracy} 米<br>`;
-                    const f = `移动速度：${position.coords.speed} 米/秒<br>`;
-                    const g = `移动朝向：${position.coords.heading} 0-360 度，正北为 0`;
-                    document.body.innerHTML = a + b + c + d + e + f + g;
-                },
-                (err) => {
-                    // 失败一定要处理，不然无声卡死
-                    let msg;
-                    switch (err.code) {
-                        case 1: msg = "❌ 定位权限被拒绝"; break;
-                        case 2: msg = "❌ 位置不可用"; break;
-                        case 3: msg = "❌ 定位超时"; break;
-                        default: msg = "❌ 未知定位错误";
-                    }
-                    document.body.innerHTML = msg;
-                },
-                {
-                    timeout: 8000,
-                    maximumAge: 30000
+
+        const sx = document.getElementsByClassName('sx')[0];
+        const box = document.getElementById('box');
+        const del = document.getElementById('del');
+        const ts = document.getElementById('ts');
+        const lis = document.getElementsByTagName('li');
+        const arrli = [...lis];
+        arrli.forEach(e => {
+            e.onclick = function () {
+                del.appendChild(e);
+
+                const children = [...del.children];
+
+                // 统计三类的数量
+                let count1 = children.filter(item => item.classList.contains('lis1')).length;
+                let count2 = children.filter(item => item.classList.contains('lis2')).length;
+                let count3 = children.filter(item => item.classList.contains('lis3')).length;
+                let count4 = children.filter(item => item.classList.contains('lis4')).length;
+                let count5 = children.filter(item => item.classList.contains('lis5')).length;
+                let count6 = children.filter(item => item.classList.contains('lis6')).length;
+                let count7 = children.filter(item => item.classList.contains('lis7')).length;
+                let count8 = children.filter(item => item.classList.contains('lis8')).length;
+                let count9 = children.filter(item => item.classList.contains('lis9')).length;
+
+                // 如果lis1达到3个，删除全部lis1
+                if (count1 === 3) {
+                    const arr = [...del.querySelectorAll('.lis1')];
+                    arr.forEach(item => item.remove())
                 }
-            );
+                // 如果lis2达到3个，删除全部lis2
+                if (count2 === 3) {
+                    const arr = [...del.querySelectorAll('.lis2')];
+                    arr.forEach(item => item.remove())
+                }
+                // 如果lis3达到3个，删除全部lis3
+                if (count3 === 3) {
+                    const arr = [...del.querySelectorAll('.lis3')];
+                    arr.forEach(item => item.remove())
+                }
+                if (count4 === 3) {
+                    const arr = [...del.querySelectorAll('.lis4')];
+                    arr.forEach(item => item.remove())
+                }
+                if (count5 === 3) {
+                    const arr = [...del.querySelectorAll('.lis5')];
+                    arr.forEach(item => item.remove())
+                }
+                if (count6 === 3) {
+                    const arr = [...del.querySelectorAll('.lis6')];
+                    arr.forEach(item => item.remove())
+                }
+                if (count6 === 3) {
+                    const arr = [...del.querySelectorAll('.lis7')];
+                    arr.forEach(item => item.remove())
+                }
+                if (count6 === 3) {
+                    const arr = [...del.querySelectorAll('.lis8')];
+                    arr.forEach(item => item.remove())
+                }
+                if (count6 === 3) {
+                    const arr = [...del.querySelectorAll('.lis9')];
+                    arr.forEach(item => item.remove())
+                }
+                if (del.children.length > 7) {
+                    ts.style.display = 'block';
+                }
+            }
+        });
+        sx.onclick = function () {
+            location.reload()
         }
+
     </script>
 </body>
 
