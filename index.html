@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <button>按钮</button>
+    <script>
+        // 正确获取按钮
+        const btn = document.querySelector('button');
+        btn.onclick = function () {
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    const a = `定位时间：${position.timestamp}<br>`;
+                    const b = `经纬度：${position.coords.latitude} ${position.coords.longitude}<br>`;
+                    const c = `精度：${position.coords.accuracy} 米<br>`;
+                    const d = `海拔高度：${position.coords.altitude} 米<br>`;
+                    const e = `海拔精度：${position.coords.altitudeAccuracy} 米<br>`;
+                    const f = `移动速度：${position.coords.speed} 米/秒<br>`;
+                    const g = `移动朝向：${position.coords.heading} 0-360 度，正北为 0`;
+                    document.body.innerHTML = a + b + c + d + e + f + g;
+                },
+                (err) => {
+                    // 失败一定要处理，不然无声卡死
+                    let msg;
+                    switch (err.code) {
+                        case 1: msg = "❌ 定位权限被拒绝"; break;
+                        case 2: msg = "❌ 位置不可用"; break;
+                        case 3: msg = "❌ 定位超时"; break;
+                        default: msg = "❌ 未知定位错误";
+                    }
+                    document.body.innerHTML = msg;
+                },
+                {
+                    timeout: 8000,
+                    maximumAge: 30000
+                }
+            );
+        }
+    </script>
+</body>
+
+</html>
